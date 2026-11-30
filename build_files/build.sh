@@ -110,7 +110,9 @@ dnf install -y \
 # --- CLEANING ---
 dnf remove -y \
     blueman \
-    network-manager-applet
+    network-manager-applet \
+    foot \
+    rofi
 rm /usr/share/wayland-sessions/niri.desktop
 
 # --- SCRIPT DA INIZIALIZZARE IN RUNTIME ---
@@ -146,14 +148,17 @@ done
 # Aggiunge Flathub come repository globale di sistema
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
+# Data di compilazione (es. 20261130)
+BUILD_DATE=$(date +%Y%m%d)
+
 # Rename Distro for GRUB
-sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Fedora Rolling (Niri Edition phOS)"/' /usr/lib/os-release
+#sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Fedora Rolling (Niri Edition phOS)"/' /usr/lib/os-release
+sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"phOS Niri (Fedora 45.${BUILD_DATE})\"/" /usr/lib/os-release
+sed -i "s/^VERSION=.*/VERSION=\"45.${BUILD_DATE} (Sway Atomic)\"/" /usr/lib/os-release
 
 # --- CLEANING IMAGE ---
 dnf clean all
 rm -rf /tmp/* /var/tmp/*
 rm -rf /run/dnf /run/selinux-policy
 rm -rf /var/lib/dnf
-
-
 
