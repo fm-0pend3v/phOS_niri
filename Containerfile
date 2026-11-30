@@ -6,8 +6,8 @@ COPY system_files /system_files
 # un default di sistema pulito ed evitare conflitti futuri con l'utente in /etc
 #COPY config/etc/xdg-desktop-portal/niri-portals.conf /usr/share/xdg-desktop-portal/niri-portals.conf
 
-FROM quay.io/fedora-ostree-desktops/sway-atomic:45
-ENV IMAGE_BUILD_VER=45.20261129.0
+FROM quay.io/fedora-ostree-desktops/sway-atomic:44
+ENV IMAGE_BUILD_VER=44.20261129.0
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
