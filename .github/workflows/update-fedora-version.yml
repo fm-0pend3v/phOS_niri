@@ -1,0 +1,54 @@
+name: Aggiorna versione Fedora
+
+on:
+  schedule:
+    # Gira ogni giorno alle 02:00 UTC
+    - cron: '0 2 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  check-fedora-version:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Controlla e aggiorna versione Fedora
+        id: check
+        run: |
+          # Formato della versione completa inclusa data della build (es. 45.20261129.0)
+          BUILD_VER=$(skopeo inspect docker://quay.io/fedora/fedora-bootc:latest | jq -r '.Labels["org.opencontainers.image.version"]')
+          
+          # Formato versione (es. 45)
+          TARGET_VER=$(echo "$BUILD_VER" | cut -d'.' -f1)
+          
+          # Verifica di validità
+          if ! [[ "$TARGET_VER" =~ ^[0-9]+$ ]] || [ -z "$BUILD_VER" ] || [ "$BUILD_VER" = "null" ]; then
+            echo "Errore nel recupero versione (TARGET_VER=$TARGET_VER, BUILD_VER=$BUILD_VER), annullo."
+            exit 1
+          fi
+          
+          echo "Versione: $TARGET_VER | Versione e build: $BUILD_VER"
+          echo "build_ver=$BUILD_VER" >> $GITHUB_OUTPUT
+          
+          # Aggiornamento Containerfile
+          sed -i "s|^FROM quay.io/fedora-ostree-desktops/sway-atomic:.*|FROM quay.io/fedora-ostree-desktops/sway-atomic:${TARGET_VER}|" Containerfile
+          sed -i "s|^ENV IMAGE_BUILD_VER=.*|ENV IMAGE_BUILD_VER=${BUILD_VER}|" Containerfile
+
+      - name: Commit e Push se cambiato
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          
+          # Commit solo se il Containerfile modificato
+          if ! git diff --quiet Containerfile; then
+            git add Containerfile
+            git commit -m "chore: aggiorna Fedora a ${{ steps.check.outputs.build_ver }} [skip ci]"
+            git push
+          else
+            echo "Nessun aggiornamento necessario, versione già allineata."
+          fi
+

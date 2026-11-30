@@ -148,13 +148,19 @@ done
 # Aggiunge Flathub come repository globale di sistema
 flatpak remote-add --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
 
-# Data di compilazione (es. 20261130)
-BUILD_DATE=$(date +%Y%m%d)
+## Data di compilazione (es. 20261130)
+#BUILD_DATE=$(date +%Y%m%d)
+#
+## Rename Distro for GRUB
+#sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"phOS Niri (Fedora 45.${BUILD_DATE})\"/" /#usr/lib/os-release
+#sed -i "s/^VERSION=.*/VERSION=\"45.${BUILD_DATE} (Sway Atomic)\"/" /usr/lib/os-#release
 
-# Rename Distro for GRUB
-#sed -i 's/^PRETTY_NAME=.*/PRETTY_NAME="Fedora Rolling (Niri Edition phOS)"/' /usr/lib/os-release
-sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"phOS Niri (Fedora 45.${BUILD_DATE})\"/" /usr/lib/os-release
-sed -i "s/^VERSION=.*/VERSION=\"45.${BUILD_DATE} (Sway Atomic)\"/" /usr/lib/os-release
+# Usa IMAGE_BUILD_VER passata dal Containerfile (con fallback alla data odierna se mancante)
+VER_DISPLAY="${IMAGE_BUILD_VER:-$(date +%Y%m%d)}"
+
+# Aggiorna il nome e la versione mostrati nel menu di GRUB
+sed -i "s/^PRETTY_NAME=.*/PRETTY_NAME=\"phOS Niri (${VER_DISPLAY})\"/" /usr/lib/os-release
+sed -i "s/^VERSION=.*/VERSION=\"${VER_DISPLAY} (Sway Atomic)\"/" /usr/lib/os-release
 
 # --- CLEANING IMAGE ---
 dnf clean all
