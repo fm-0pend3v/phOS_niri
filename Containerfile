@@ -7,7 +7,7 @@ COPY system_files /system_files
 #COPY config/etc/xdg-desktop-portal/niri-portals.conf /usr/share/xdg-desktop-portal/niri-portals.conf
 
 FROM quay.io/fedora-ostree-desktops/sway-atomic:45
-ENV IMAGE_BUILD_VER=45.20261128.0
+ENV IMAGE_BUILD_VER=45.20261129.0
 
 RUN --mount=type=bind,from=ctx,source=/,target=/ctx \
     --mount=type=cache,dst=/var/cache \
