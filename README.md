@@ -1,4 +1,4 @@
-# Fedora Rolling (Niri Edition phOS)
+# phOS Niri Edition (based on Fedora Atomic Sway)
 
 An immutable Linux distribution (bootc/OSTree) based on **Fedora Atomic** and built using the **Universal Blue** image template.
 
@@ -7,7 +7,7 @@ An immutable Linux distribution (bootc/OSTree) based on **Fedora Atomic** and bu
 ## Key Features
 
 ### Base & Architecture
-* **Base System:** Built on top of the official `quay.io/fedora-ostree-desktops/sway-atomic:45` image (Fedora 45 Atomic).
+* **Base System:** Built on top of the official `quay.io/fedora-ostree-desktops/sway-atomic` image based on fedora-bootc:latest version.
 * **Atomic Updates:** Fully compatible with `bootc` and `rpm-ostree` for transactional, safe updates with instant rollback capabilities.
 * **Enabled Repositories:** Native integration of **RPM Fusion** (Free & Non-Free) and system-wide **Flathub** pre-configured for desktop applications.
 
