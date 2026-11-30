@@ -32,8 +32,7 @@ dnf install -y \
     nvtop \
     fastfetch \
     alacritty \
-    gedit \
-    gedit-plugins \
+    gnome-text-editor \
     cliphist \
     wl-clipboard \
     mediawriter \

@@ -44,6 +44,18 @@ setup_noctalia_storage() {
     fi
 }
 
+# Sincronizza la configurazione di Alacritty solo se l'utente non ne ha già una propria
+sync_alacritty() {
+    if [ -d "$SYS_DEFAULTS/alacritty" ]; then
+        if [ ! -d "$USER_CONFIG/alacritty" ] && [ ! -f "$USER_CONFIG/alacritty.toml" ]; then
+            echo "[Phos Sync] Nessuna configurazione di Alacritty trovata. Copio i dotfile di default..."
+            cp -r "$SYS_DEFAULTS/alacritty" "$USER_CONFIG/"
+        else
+            echo "[Phos Sync] Configurazione personale di Alacritty già presente, mantengo quella dell'utente."
+        fi
+    fi
+}
+
 # --- ANALISI DEGLI SCENARI IN RUNTIME ---
 
 # SCENARIO 1 & 5: L'utente esiste (o è appena stato creato vuoto) ma non ha né niri né noctalia
@@ -89,6 +101,9 @@ if [ -n "$WAYLAND_DISPLAY" ] && command -v niri &> /dev/null; then
 else
     echo "[Phos Sync] Primo avvio o sessione non attiva. Scrittura dotfiles completata."
 fi
+
+# Sincronizzazione di Alacritty
+sync_alacritty
 
 echo "[Phos Sync] Sincronizzazione completata con successo."
 
