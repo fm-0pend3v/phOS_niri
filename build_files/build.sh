@@ -32,7 +32,8 @@ dnf install -y \
     nvtop \
     fastfetch \
     alacritty \
-    xed \
+    gedit \
+    gedit-plugins \
     cliphist \
     wl-clipboard \
     mediawriter \

@@ -21,7 +21,6 @@ APPS=(
     "org.kde.kjournaldbrowser"
     "com.bitwarden.desktop"
     "org.gnome.Calendar"
-    "org.gnome.TextEditor"
     "org.gnome.eog"
     "org.gnome.Showtime"
     "org.gnome.Weather"
