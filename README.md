@@ -1,6 +1,4 @@
-[![Aggiorna versione Fedora](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml/badge.svg)](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml)
-
-[![Build container image](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/build.yml/badge.svg)](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/build.yml)
+[![Aggiorna versione Fedora](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml/badge.svg)](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml)         [![Build container image](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/build.yml/badge.svg)](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/build.yml)
 
 # phOS Niri Edition (based on Fedora Atomic Sway)
 
