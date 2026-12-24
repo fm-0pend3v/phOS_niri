@@ -1,3 +1,6 @@
+[![Aggiorna versione Fedora](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml/badge.svg)](https://github.com/fm-0pend3v/phOS_niri/actions/workflows/update-fedora-version.yml)
+
+
 # phOS Niri Edition (based on Fedora Atomic Sway)
 
 An immutable Linux distribution (bootc/OSTree) based on **Fedora Atomic** and built using the **Universal Blue** image template.
